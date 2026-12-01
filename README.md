@@ -72,6 +72,12 @@ data_structure_lab/
 |   |-- Task3_OrderHeapSort.cpp
 |   `-- Task4_MedicineExpiry.cpp
 |
+|-- lab_10_hashing/               (Hash Functions and Hash Tables)
+|   |-- task1_hospital.cpp
+|   |-- task2_library.cpp
+|   |-- task3_course_registration.cpp
+|   `-- task4_online_orders.cpp
+|
 |-- Assignment_01/                (Assignment)
 |   |-- Q1_Flight_BST.cpp
 |   `-- Q2_Emergency_AVL.cpp
@@ -275,6 +281,29 @@ Concepts practiced include:
 
 ---
 
+### Lab 10 - Hash Functions and Hash Tables
+
+This lab introduces hashing, where records are stored in a fixed-size table at an index calculated from a key. Every task uses a **Hash Table of size 10**, the hash function `Key % Table Size`, and **Linear Probing** to resolve collisions during insertion. The programs are written in C++ using classes, objects, arrays and member functions, and each task is a separate file.
+
+Tasks include:
+
+* Hospital Patient Registration System
+* Library Book Management System
+* University Course Registration System
+* Online Shopping Order Management System
+
+Concepts practiced include:
+
+* Hash table implemented with an array of record objects
+* Hash function (`ID % Table Size`)
+* Collision handling with Linear Probing
+* Wrap-around indexing when the end of the table is reached
+* Insertion with step-by-step collision tracing
+* Displaying the final hash table (index, key and record fields)
+* Table-full detection
+
+---
+
 ### Assignment 01
 
 * Q1 - Flight management using a Binary Search Tree (BST)
@@ -382,6 +411,15 @@ Extra practice programs outside the weekly labs, including:
 * Heap Sort
 * Priority-based processing
 
+### Hashing
+
+* Hash tables and key-to-index mapping
+* Hash function using the modulo operator
+* Collisions
+* Linear Probing with wrap-around
+* Insertion into a hash table
+* Displaying table contents by index
+
 ### C++ Programming
 
 * Variables and data types
@@ -422,6 +460,10 @@ The assignments demonstrate how data structures can be applied to practical scen
 * Train station management
 * Department hierarchy and file explorer
 * Flight and ambulance management
+* Hospital patient registration using hashing
+* Library book records
+* University course registration
+* Online shopping order management
 
 These applications help connect theoretical data-structure concepts with real programming problems.
 
@@ -472,6 +514,10 @@ g++ Lab_08_Tree/task4_hospital_avl.cpp -o task.exe
 # Lab 09 - Heap
 g++ Lab_09_Heap/Task1_StudentMeritRanking.cpp -o task.exe
 .\task.exe
+
+# Lab 10 - Hashing
+g++ lab_10_hashing/task1_hospital.cpp -o task.exe
+.\task.exe
 ```
 
 > Replace the folder and source filename with the `.cpp` file you want to compile and execute. If a path contains spaces (for example `Data Structures practice/` or `Task _4_Music Playlist.cpp`), wrap it in quotes.
@@ -500,6 +546,7 @@ The main objectives of this lab repository are to:
 * Understand and implement singly and doubly linked lists.
 * Understand and implement stacks and queues using arrays and linked lists.
 * Understand and implement trees, AVL trees and heaps.
+* Understand and implement hash tables with collision handling (Linear Probing).
 * Learn how pointers are used in dynamic data structures.
 * Practice dynamic memory allocation and deallocation.
 * Develop logical thinking and problem-solving skills.
