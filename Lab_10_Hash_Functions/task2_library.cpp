@@ -1,13 +1,8 @@
-// Data Structure Lab - Lab 10: Hash Functions
-// Task 2: Library Book Management System
-// Hash Table (size 10) with Linear Probing - Insertion only
-
 #include <iostream>
 #include <string>
 #include <iomanip>
 using namespace std;
 
-// One record stored in the hash table
 class Record {
 public:
     int id;
@@ -18,14 +13,12 @@ public:
     Record() : id(0), field1(""), field2(""), occupied(false) {}
 };
 
-// Hash Table using array + Linear Probing
 class HashTable {
 private:
     Record* table;
     int size;
     int count;
 
-    // Hash Function: Book ID % Table Size
     int hashFunction(int id) {
         return id % size;
     }
@@ -41,7 +34,6 @@ public:
         delete[] table;
     }
 
-    // Insert a record using Linear Probing
     void insert(int id, string f1, string f2) {
         if (count == size) {
             cout << "Table is full! Cannot insert " << id << endl;
@@ -50,7 +42,7 @@ public:
 
         int index = hashFunction(id);
         cout << "Book ID " << id << " -> Hash Index = " << id << " % " << size
-             << " = " << index;
+            << " = " << index;
 
         int probes = 0;
         while (table[index].occupied) {
@@ -75,21 +67,21 @@ public:
     void display() {
         cout << "\n----- Final Hash Table: Library Books -----\n";
         cout << left << setw(8) << "Index"
-             << setw(18) << "Book ID"
-             << setw(26) << "Book Title"
-             << setw(26) << "Author Name" << endl;
+            << setw(18) << "Book ID"
+            << setw(26) << "Book Title"
+            << setw(26) << "Author Name" << endl;
         cout << string(78, '-') << endl;
 
         for (int i = 0; i < size; i++) {
             cout << left << setw(8) << i;
             if (table[i].occupied) {
                 cout << setw(18) << table[i].id
-                     << setw(26) << table[i].field1
-                     << setw(26) << table[i].field2 << endl;
+                    << setw(26) << table[i].field1
+                    << setw(26) << table[i].field2 << endl;
             } else {
                 cout << setw(18) << "---"
-                     << setw(26) << "---"
-                     << setw(26) << "---" << endl;
+                    << setw(26) << "---"
+                    << setw(26) << "---" << endl;
             }
         }
         cout << string(78, '-') << endl;
