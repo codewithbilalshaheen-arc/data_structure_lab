@@ -78,6 +78,12 @@ data_structure_lab/
 |   |-- task3_course_registration.cpp
 |   `-- task4_online_orders.cpp
 |
+|-- lab_11_hashing_SeparateChaining/   (Hash Tables with Separate Chaining)
+|   |-- task1_student_records.cpp
+|   |-- task2_library_books.cpp
+|   |-- task3_employee_records.cpp
+|   `-- task4_hospital_patients.cpp
+|
 |-- Assignment_01/                (Assignment)
 |   |-- Q1_Flight_BST.cpp
 |   `-- Q2_Emergency_AVL.cpp
@@ -304,6 +310,42 @@ Concepts practiced include:
 
 ---
 
+### Lab 11 - Separate Chaining (Hash Tables)
+
+This lab continues hashing from Lab 10, but resolves collisions with **Separate Chaining** instead of Linear Probing. Every task uses a **Hash Table of size 10**, the hash function `ID % 10`, and a **singly linked list at each index** so that all records with the same hash index are stored in the same chain. The programs are written in C++ using OOP: a node class for each record and a hash table class that owns the array of chains (with a destructor for cleanup).
+
+Tasks include:
+
+* University Student Record Management System
+* Library Book Management System
+* Employee Record Management System
+* Hospital Patient Record Management System
+
+Operations implemented in every task:
+
+* Insertion (with duplicate-ID check and collision message)
+* Searching by ID
+* Deletion by ID (head, middle and not-found cases)
+* Updating a record by ID
+* Displaying the hash table (each index with its linked list)
+* Displaying all records
+
+Extra features:
+
+* Task 1 also counts and displays the number of students stored at each index
+* Tasks 2 to 4 display the updated hash table after every operation
+
+Concepts practiced include:
+
+* Separate Chaining with linked lists
+* Hash function (`ID % Table Size`) and collision handling
+* Node and hash table classes (encapsulation, `private` / `public` members)
+* Constructors and destructors for freeing every chain
+* Deleted copy constructor and assignment operator for classes that own raw pointers
+* Insertion at the tail of a chain, search, update and delete (head vs. middle node)
+
+---
+
 ### Assignment 01
 
 * Q1 - Flight management using a Binary Search Tree (BST)
@@ -417,7 +459,8 @@ Extra practice programs outside the weekly labs, including:
 * Hash function using the modulo operator
 * Collisions
 * Linear Probing with wrap-around
-* Insertion into a hash table
+* Separate Chaining using a linked list at each index
+* Insertion, searching, deletion and updating in a chained hash table
 * Displaying table contents by index
 
 ### C++ Programming
@@ -464,6 +507,7 @@ The assignments demonstrate how data structures can be applied to practical scen
 * Library book records
 * University course registration
 * Online shopping order management
+* Student, library, employee and patient records using separate chaining
 
 These applications help connect theoretical data-structure concepts with real programming problems.
 
@@ -518,6 +562,10 @@ g++ Lab_09_Heap/Task1_StudentMeritRanking.cpp -o task.exe
 # Lab 10 - Hashing
 g++ lab_10_hashing/task1_hospital.cpp -o task.exe
 .\task.exe
+
+# Lab 11 - Separate Chaining
+g++ lab_11_hashing_SeparateChaining/task1_student_records.cpp -o task.exe
+.\task.exe
 ```
 
 > Replace the folder and source filename with the `.cpp` file you want to compile and execute. If a path contains spaces (for example `Data Structures practice/` or `Task _4_Music Playlist.cpp`), wrap it in quotes.
@@ -546,7 +594,7 @@ The main objectives of this lab repository are to:
 * Understand and implement singly and doubly linked lists.
 * Understand and implement stacks and queues using arrays and linked lists.
 * Understand and implement trees, AVL trees and heaps.
-* Understand and implement hash tables with collision handling (Linear Probing).
+* Understand and implement hash tables with collision handling (Linear Probing and Separate Chaining).
 * Learn how pointers are used in dynamic data structures.
 * Practice dynamic memory allocation and deallocation.
 * Develop logical thinking and problem-solving skills.
